@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rainbow Drama Team | Official</title>
+    
+    <meta name="description" content="Official website of the Rainbow Drama Team. Student ministry dedicated to praising the Lord through arts.">
+    <link rel="icon" type="image/png" href="images/butterfly.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --theater-black: #050505;
+            --stage-gold: #d4af37;
+            --pure-white: #ffffff;
+            --text-gray: #b0b0b0;
+            --rainbow-gradient: linear-gradient(to right, #ff4133, #feb236, #6bcf29, #33a1ff, #7d33ff);
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        
+        body {
+            margin: 0;
+            padding-top: 60px;
+            background-color: var(--theater-black);
+            color: var(--pure-white);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; height: 60px;
+            padding: 0 20px;
+            display: flex; align-items: center;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+            z-index: 1000;
+        }
+
+        .nav-logo { height: 32px; margin-right: 12px; }
+        .nav-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--stage-gold);
+            font-size: 1.1rem;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            padding: 80px 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, #151515 0%, #050505 100%);
+        }
+
+        .butterfly-hero {
+            width: 65px;
+            margin-bottom: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); opacity: 0.8; }
+            50% { transform: translateY(-12px); opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin: 0;
+            background: var(--rainbow-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .motto {
+            font-size: 0.85rem;
+            color: var(--stage-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        /* --- MISSION --- */
+        .mission {
+            padding: 50px 30px;
+            background-color: #0a0a0a;
+            text-align: center;
+            border-top: 1px solid #111;
+        }
+
+        .mission p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            line-height: 1.4;
+            color: var(--pure-white);
+        }
+
+        /* --- TALENTS --- */
+        .talent-grid { padding: 30px 20px; }
+        .talent-card {
+            background: #111;
+            margin-bottom: 15px;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #1a1a1a;
+            position: relative;
+        }
+
+        .talent-card h3 {
+            color: var(--stage-gold);
+            margin: 0 0 8px 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .talent-card h3::before {
+            content: "•";
+            margin-right: 10px;
+            background: var(--rainbow-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .talent-card p { font-size: 0.9rem; color: var(--text-gray); margin: 0; }
+
+        /* --- JOIN BOX --- */
+        .join-box {
+            margin: 40px 20px;
+            padding: 40px 25px;
+            background: linear-gradient(145deg, #111, #080808);
+            border: 1px solid #222;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .btn-gold {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: var(--stage-gold);
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            margin-top: 20px;
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        /* --- MODAL --- */
+        #letterModal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffffff;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 30px 20px;
+            color: #222;
+        }
+
+        .close-btn {
+            display: block; text-align: right;
+            font-weight: bold; color: #777;
+            margin-bottom: 20px; font-size: 0.9rem;
+        }
+
+        .letter-paper { font-family: 'Times New Roman', serif; line-height: 1.5; }
+
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            background: #000;
+            color: #555;
+            font-size: 0.75rem;
+            border-top: 1px solid #111;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <img src="images/butterfly.png" alt="Butterfly" class="butterfly-hero" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3064/3064800.png'">
+        <h1>RAINBOW</h1>
+        <p class="motto">"All Talents, One Lord"</p>
+    </div>
+
+    <div class="mission">
+        <p>Using drama, dance, and design to create a vibrant spectrum of worship in our school.</p>
+    </div>
+
+    <div class="talent-grid">
+        <div class="talent-card">
+            <h3>The Performers</h3>
+            <p>Sketches, Skits, and Dancing. Bringing the Word to life on stage.</p>
+        </div>
+        <div class="talent-card">
+            <h3>Visual Artists</h3>
+            <p>Decoration, Drawing, and Stage Design. Creating a beautiful atmosphere.</p>
+        </div>
+        <div class="talent-card">
+            <h3>Media & Tech</h3>
+            <p>Interviews, Documentaries, and Sound. Amplifying the voice of the team.</p>
+        </div>
+    </div>
+
+    <div class="join-box">
+        <h2 style="margin:0; font-family:'Playfair Display';">Join the Family</h2>
+        <p style="color:var(--text-gray); font-size: 0.85rem; margin: 10px 0;">We welcome all talents. To join, a letter to the church committee is required.</p>
+        <button class="btn-gold" onclick="openModal()">Get Letter Template</button>
+    </div>
+
+    <div id="letterModal">
+        <span class="close-btn" onclick="closeModal()">[ BACK TO SITE ]</span>
+        <div class="letter-paper">
+            <p style="text-align:right">Date: ___/___/2026</p>
+            <p>To: The Church Committee</p>
+            <p><strong>RE: APPLICATION FOR MEMBERSHIP - RAINBOW TEAM</strong></p>
+            <p>Dear Committee,</p>
+            <p>I am a student at this school writing to request admission into the Rainbow Drama Team. I am eager to use my talent in ________________ to serve God and the school ministry.</p>
+            <p>I commit to being disciplined and following the team's mission to use my colors for His glory.</p>
+            <p>Sincerely,<br><br>____________________<br>Name: <br>Class: </p>
+            <button class="btn-gold" style="background:#222; color:#fff;" onclick="window.print()">Print This Letter</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 RAINBOW DRAMA TEAM<br>
+        Soli Deo Gloria
+    </footer>
+
+    <script>
+        function openModal() {
+            document.getElementById('letterModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            document.getElementById('letterModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+
+</body>
+</html>
